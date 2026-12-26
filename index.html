@@ -61,6 +61,9 @@ label{font-size:12px;color:var(--muted);font-weight:650;display:block}
 .cbtn.op{background:var(--psoft);color:var(--pri)}.cbtn.eq{background:var(--pri);color:#fff}.cbtn.clr{background:#fdecea;color:var(--red)}
 .toast{position:fixed;left:16px;right:16px;bottom:78px;max-width:400px;margin:auto;background:#1b242c;color:#fff;padding:11px 15px;border-radius:12px;font-size:13px;text-align:center;z-index:140}
 .empty{text-align:center;color:var(--muted);padding:24px}
+.pkg{border:1px solid var(--line);border-radius:14px;padding:13px;margin-bottom:10px;background:var(--bg)}
+.pkg.best{border:2px solid var(--pri);background:var(--psoft)}
+.admgrid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-top:10px}
 </style></head><body>
 
 <section id="loginScreen" class="loginwrap">
@@ -111,7 +114,7 @@ label{font-size:12px;color:var(--muted);font-weight:650;display:block}
   <div style="text-align:center;padding:8px 16px 24px">
     <button class="btn org" style="min-width:210px;border-radius:14px" onclick="startDemo()">DEMO GİRİŞ</button>
     <div style="margin-top:16px">
-      <button style="border:0;background:none;color:var(--ink);font-weight:700;font-size:15px" onclick="openBuyModal()">🛒 Satın Almak İçin Tıklayın</button>
+      <button style="border:0;background:none;color:var(--ink);font-weight:700;font-size:15px" onclick="openBuyModal()">🛒 Satın Almak İçin Tıklayın (3.500 TL'den)</button>
     </div>
   </div>
 </section>
@@ -133,7 +136,7 @@ label{font-size:12px;color:var(--muted);font-weight:650;display:block}
 
   <main class="wrap">
     <div id="demoBanner" class="alertbar hide" style="background:var(--psoft);color:var(--pri);border:1px solid var(--pri)" onclick="openBuyModal()">
-      <span>⚡ Demo Modu — Satın almak için dokunun</span><span>WhatsApp →</span>
+      <span>⚡ Demo Modu — Yıllık 3.500 TL / 2 Yıllık 6.000 TL</span><span>Satın Al →</span>
     </div>
 
     <section id="tab-home" class="pane">
@@ -273,15 +276,16 @@ label{font-size:12px;color:var(--muted);font-weight:650;display:block}
   <button class="ditem" onclick="goTab('settings');closeDrawer()"><span>⚙️ Genel Ayarlar</span><span>›</span></button>
   <button id="dAdminBtn" class="ditem hide" onclick="goTab('admin');closeDrawer()"><span>🛡️ Yönetici Paneli</span><span>›</span></button>
   <button class="ditem" onclick="closeDrawer();openModal('aboutModal')"><span>ℹ️ Hakkında</span><span>›</span></button>
-  <button class="ditem" onclick="closeDrawer();openBuyModal()"><span>🛒 Satın Al / Destek</span><span>›</span></button>
+  <button class="ditem" onclick="closeDrawer();openBuyModal()"><span>🛒 Satın Al / Fiyatlar</span><span>›</span></button>
   <button class="ditem" style="margin-top:auto" onclick="closeDrawer();logout()"><span>⏻ Çıkış</span></button>
 </aside>
 
 <div id="expiredModal" class="modal hide">
   <div class="mbox" style="text-align:center">
     <h2 style="color:var(--red);margin-top:0">Lisans Süresi Doldu</h2>
-    <p class="muted" id="expMsg">Abonelik süreniz sona erdi. Tüm verileriniz güvende saklanmaktadır; yenilemek için WhatsApp üzerinden iletişime geçin.</p>
-    <button class="btn pri full" style="margin-bottom:8px" onclick="openWa('Lisans yenilemek istiyorum')">💬 WhatsApp ile Yenile (+90 506 136 79 93)</button>
+    <p class="muted" id="expMsg">Abonelik süreniz sona erdi. Tüm verileriniz güvende saklanmaktadır; yenilemek için paket seçip WhatsApp üzerinden iletişime geçin.</p>
+    <button class="btn pri full" style="margin-bottom:8px" onclick="openWa('Lisans yenilemek istiyorum (1 Yıllık 3.500 TL)')">💬 1 Yıllık Yenile — 3.500 TL</button>
+    <button class="btn org full" style="margin-bottom:8px" onclick="openWa('Lisans yenilemek istiyorum (2 Yıllık 6.000 TL)')">💬 2 Yıllık Yenile — 6.000 TL</button>
     <button class="btn full" onclick="logout()">Çıkış Yap</button>
   </div>
 </div>
@@ -391,14 +395,19 @@ label{font-size:12px;color:var(--muted);font-weight:650;display:block}
 
 <div id="buyModal" class="modal hide" onclick="if(event.target===this)closeModal('buyModal')">
   <div class="mbox">
-    <div class="row" style="margin-bottom:8px"><h3 style="margin:0">OVİRA Satın Al</h3><button class="btn" onclick="closeModal('buyModal')">✕</button></div>
-    <p class="muted">Tüm yeni üyeliklerde 14 gün ücretsiz deneme vardır. Sürenizi uzatmak veya kurumsal paket almak için doğrudan WhatsApp üzerinden bize ulaşabilirsiniz:</p>
-    <div class="card" style="background:var(--psoft);border-color:var(--pri)">
-      <b>📞 WhatsApp Destek & Satış</b>
-      <div style="font-size:18px;font-weight:800;margin:4px 0">+90 506 136 79 93</div>
-      <div class="muted">Aylık / Yıllık Abonelik ve İşletmeye Özel Kurulum</div>
+    <div class="row" style="margin-bottom:8px"><h3 style="margin:0">OVİRA Paketleri ve Satın Alma</h3><button class="btn" onclick="closeModal('buyModal')">✕</button></div>
+    <p class="muted" style="margin-bottom:12px">Yeni hesaplarda 14 gün ücretsiz deneme vardır. Web + Android aynı anda online kullanım dahildir:</p>
+    <div class="pkg">
+      <div class="row"><b>1 Yıllık Lisans</b><b style="font-size:18px;color:var(--pri)">3.500 TL</b></div>
+      <div class="muted" style="margin:4px 0 10px">365 Gün · Sınırsız Cari & Hareket · Online Bulut</div>
+      <button class="btn pri full" onclick="openWa('Merhaba, OVİRA 1 Yıllık (3.500 TL) paketini satın almak istiyorum.')">💬 1 Yıllık Satın Al (3.500 TL)</button>
     </div>
-    <button class="btn pri full" onclick="openWa('Merhaba, OVİRA Online Hesap Takip Sistemi satın almak istiyorum.')">💬 WhatsApp ile İletişime Geç</button>
+    <div class="pkg best">
+      <div class="row"><b>2 Yıllık Lisans <span class="badge">Avantajlı</span></b><b style="font-size:18px;color:var(--pri)">6.000 TL</b></div>
+      <div class="muted" style="margin:4px 0 10px">730 Gün · 1.000 TL İndirimli · Öncelikli Destek</div>
+      <button class="btn org full" onclick="openWa('Merhaba, OVİRA 2 Yıllık (6.000 TL) paketini satın almak istiyorum.')">💬 2 Yıllık Satın Al (6.000 TL)</button>
+    </div>
+    <div class="muted" style="text-align:center">WhatsApp Bilgi & Destek: <b>+90 506 136 79 93</b></div>
   </div>
 </div>
 
@@ -407,7 +416,7 @@ label{font-size:12px;color:var(--muted);font-weight:650;display:block}
     <div class="row" style="margin-bottom:10px"><h3 style="margin:0">Hakkında</h3><button class="btn" onclick="closeModal('aboutModal')">✕</button></div>
     <div class="card" style="background:var(--bg)">
       <b>OVİRA Online Hesap Takip Sistemi</b>
-      <div class="muted" style="margin-top:6px">Sürüm: 1.0.0<br>WhatsApp Destek: +90 506 136 79 93</div>
+      <div class="muted" style="margin-top:6px">Sürüm: 1.0.0<br>1 Yıllık: 3.500 TL · 2 Yıllık: 6.000 TL<br>WhatsApp Destek: +90 506 136 79 93</div>
     </div>
     <button class="btn pri full" onclick="closeModal('aboutModal')">KAPAT</button>
   </div>
@@ -473,7 +482,7 @@ function openModal(id){document.getElementById(id).classList.remove('hide')}
 function closeModal(id){document.getElementById(id).classList.add('hide')}
 function togglePass(id){let el=document.getElementById(id);el.type=el.type==='password'?'text':'password'}
 function openBuyModal(){openModal('buyModal')}
-function openWa(txt){let u=`https://wa.me/${WA_NUM}?text=${encodeURIComponent(txt+(session&&!isDemo?' ('+session.email+')':''))}`;window.open(u,'_blank')}
+function openWa(txt){let u=`https://wa.me/${WA_NUM}?text=${encodeURIComponent(txt+(session&&!isDemo?' ('+session.email+')':''))}`;if(window.Android){location.href=u}else{window.open(u,'_blank')}}
 function openDrawer(){drawerBg.classList.remove('hide');drawer.classList.remove('hide')}
 function closeDrawer(){drawerBg.classList.add('hide');drawer.classList.add('hide')}
 function trErr(c){if(c.includes('EMAIL_EXISTS'))return'Bu e-posta zaten kayıtlı.';if(c.includes('INVALID')||c.includes('NOT_FOUND'))return'E-posta veya şifre hatalı.';if(c.includes('WEAK_PASSWORD'))return'Şifre en az 6 karakter olmalı.';if(c.includes('TOO_MANY'))return'Çok fazla deneme yapıldı, biraz bekleyin.';return'Hata: '+c}
@@ -495,7 +504,7 @@ let d=await fbDb('GET',`users/${session.uid}/data`);if(d&&d.companies)db=Object.
 sSort.value=db.settings.sort||'recent';sPassive.value=db.settings.passive||'show';sDelPass.value=db.settings.delPass||'no';sIdle.value=db.settings.idle||'30';goTab('home');render();if(session.uid===ADMIN_UID)loadAdminUsers()}
 async function manualSync(){if(isDemo||!session)return;try{let d=await fbDb('GET',`users/${session.uid}/data`);if(d&&d.companies)db=Object.assign(emptyDb(),d);render();toast('Bulut ile eşitlendi')}catch{toast('Eşitlenemedi')}}
 function save(){if(isDemo){render();return}if(!session)return;fbDb('PUT',`users/${session.uid}/data`,db).catch(()=>toast('Bulut kaydı beklemede'))}
-function logout(){session=null;isDemo=false;meta=null;closeModal('expiredModal');appMain.classList.add('hide');loginScreen.classList.remove('hide');showLoginBox()}
+function logout(){session=null;isDemo=false;meta=null;closeDrawer();closeModal('expiredModal');appMain.classList.add('hide');loginScreen.classList.remove('hide');showLoginBox()}
 function goTab(id){curTab=id;document.querySelectorAll('.pane').forEach(x=>x.classList.toggle('hide',x.id!=='tab-'+id));document.querySelectorAll('.bbar button[data-tab]').forEach(x=>x.classList.toggle('on',x.dataset.tab===id));window.scrollTo(0,0);if(id==='admin')loadAdminUsers()}
 function comp(){return db.companies.find(x=>x.id===db.activeCid)||db.companies[0]}
 function compCaris(){return db.customers.filter(x=>x.compId===comp().id)}
@@ -547,7 +556,7 @@ function saveSettings(){db.settings={sort:sSort.value,passive:sPassive.value,del
 async function changePass(){if(isDemo)return alert('Demoda değiştirilemez.');let op=pOld.value,np=pNew.value;if(np.length<6)return alert('En az 6 karakter.');try{let r=await fbAuth('accounts:signInWithPassword',{email:session.email,password:op,returnSecureToken:true});let u=await fbAuth('accounts:update',{idToken:r.idToken,password:np,returnSecureToken:true});session.idToken=u.idToken;closeModal('passModal');pOld.value=pNew.value='';toast('Şifre güncellendi')}catch(e){alert(e.message)}}
 function sumCaris(){let tot=compCaris().reduce((s,c)=>s+cariBal(c.id),0);alert(`Listelenen carilerin net toplam bakiyesi:\n${money(tot)}`)}
 function shareCaris(){let txt=`${comp().name} Cari Listesi\n`+compCaris().map(c=>`${c.name}: ${money(cariBal(c.id))}`).join('\n');if(navigator.share)navigator.share({title:'Cari Listesi',text:txt});else{navigator.clipboard?.writeText(txt);toast('Liste kopyalandı')}}
-function shareCari(){let c=compCaris().find(x=>x.id===detCid);if(!c)return;let txt=`${c.name}\nGüncel Bakiye: ${money(cariBal(id))}`;if(navigator.share)navigator.share({title:c.name,text:txt});else{navigator.clipboard?.writeText(txt);toast('Özet kopyalandı')}}
+function shareCari(){let c=compCaris().find(x=>x.id===detCid);if(!c)return;let txt=`${c.name}\nGüncel Bakiye: ${money(cariBal(detCid))}`;if(navigator.share)navigator.share({title:c.name,text:txt});else{navigator.clipboard?.writeText(txt);toast('Özet kopyalandı')}}
 function exportJson(){let pl=JSON.stringify(db,null,2),fn=`ovira-yedek-${new Date().toISOString().slice(0,10)}.json`;if(window.Android&&Android.saveBackupNamed){Android.saveBackupNamed(pl,fn);return}let blob=new Blob([pl],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=fn;a.click()}
 function triggerRestore(){if(isDemo)return alert('Demo modunda yedek yüklenemez. Lütfen kendi hesabınızla giriş yapın.');if(window.Android&&Android.chooseBackup){Android.chooseBackup();return}restoreFile.value='';restoreFile.click()}
 function handleRestoreFile(inp){let f=inp.files&&inp.files[0];if(!f)return;let r=new FileReader();r.onload=()=>window.onBackupLoaded(r.result);r.readAsText(f,'UTF-8')}
@@ -557,8 +566,10 @@ let impMoves=(d.moves||[]).map(m=>({id:m.id||crypto.randomUUID(),compId:isOvira?
 let impExps=(d.expenses||[]).map(e=>({id:e.id||crypto.randomUUID(),compId:isOvira?(e.compId||cidTarget):cidTarget,cat:e.cat||'Diğer',amt:Number(e.amt??e.amount??0),pay:e.pay||e.pm||'Nakit',date:e.date||new Date().toISOString().slice(0,10),desc:e.desc||''}));
 if(isOvira){if(confirm(`OVİRA yedeği bulundu (${impCusts.length} cari, ${impMoves.length} hareket, ${impExps.length} gider).\nMevcut kayıtların ÜZERİNE YAZILSIN mı?`)){db=Object.assign(emptyDb(activeCo.name),d,{customers:impCusts,moves:impMoves,expenses:impExps});save();render();toast('Yedek yüklendi')}}else{if(confirm(`Eski sürüm yedeği bulundu (${impCusts.length} cari, ${impMoves.length} hareket, ${impExps.length} gider).\n"${activeCo.name}" firmasının mevcut kayıtlarının ÜZERİNE YAZILSIN mı?\n(Mevcut kayıtları silmeden eklemek için İptal'e basın)`)){db.customers=db.customers.filter(x=>x.compId!==cidTarget).concat(impCusts);db.moves=db.moves.filter(x=>x.compId!==cidTarget).concat(impMoves);db.expenses=db.expenses.filter(x=>x.compId!==cidTarget).concat(impExps);save();render();toast('Eski yedek aktarıldı')}else if(confirm('Mevcut kayıtları silmeden üzerine EKLENSİN mi?')){let cIds=new Set(db.customers.map(x=>x.id)),mIds=new Set(db.moves.map(x=>x.id)),eIds=new Set(db.expenses.map(x=>x.id));impCusts.forEach(x=>{if(!cIds.has(x.id))db.customers.push(x)});impMoves.forEach(x=>{if(!mIds.has(x.id))db.moves.push(x)});impExps.forEach(x=>{if(!eIds.has(x.id))db.expenses.push(x)});save();render();toast('Eski yedek mevcutlara eklendi')}}}catch{alert('Geçersiz yedek dosyası')}};
 async function loadAdminUsers(){if(!session||session.uid!==ADMIN_UID)return;try{let raw=await fbDb('GET','directory');adminUsers=raw?Object.entries(raw).map(([uid,v])=>Object.assign({uid},v)):[];renderAdmin()}catch(e){admList.innerHTML='<div class="empty">'+esc(e.message)+'</div>'}}
-function renderAdmin(){let q=(admSearch.value||'').toLocaleLowerCase('tr'),list=adminUsers.filter(u=>u.uid!==ADMIN_UID&&`${u.email} ${u.company}`.toLocaleLowerCase('tr').includes(q));admList.innerHTML=list.map(u=>{let dl=Math.ceil(((u.expiresAt||0)-Date.now())/86400000);return`<div class="card"><div class="row"><div><b>${esc(u.company||'Firma')}</b><div class="muted">${esc(u.email)}</div></div><span class="badge">${!u.active?'Durduruldu':dl<=0?'Süresi Doldu':dl+' gün'}</span></div><div class="row" style="margin-top:10px"><button class="btn pri" style="flex:1;padding:7px" onclick="admAddDays('${u.uid}',30)">+30 Gün</button><button class="btn" style="flex:1;padding:7px" onclick="admAddDays('${u.uid}',365)">+1 Yıl</button><button class="btn dan" style="padding:7px 10px" onclick="admToggle('${u.uid}')">${u.active?'Durdur':'Aç'}</button></div></div>`}).join('')||'<div class="empty">Henüz abone yok.</div>'}
+function renderAdmin(){let q=(admSearch.value||'').toLocaleLowerCase('tr'),list=adminUsers.filter(u=>u.uid!==ADMIN_UID&&`${u.email} ${u.company}`.toLocaleLowerCase('tr').includes(q));admList.innerHTML=list.map(u=>{let dl=Math.max(0,Math.ceil(((u.expiresAt||0)-Date.now())/86400000));return`<div class="card"><div class="row"><div><b>${esc(u.company||'Firma')}</b><div class="muted">${esc(u.email)}</div></div><span class="badge">${!u.active?'Durduruldu':dl<=0?'Süresi Doldu':dl+' gün'}</span></div><div class="admgrid"><button class="btn pri" style="padding:7px 4px;font-size:12px" onclick="admAddDays('${u.uid}',30)">+30 Gün</button><button class="btn" style="padding:7px 4px;font-size:12px" onclick="admAddDays('${u.uid}',365)">+1 Yıl</button><button class="btn" style="padding:7px 4px;font-size:12px" onclick="admAddDays('${u.uid}',730)">+2 Yıl</button><button class="btn dan" style="padding:7px 4px;font-size:12px" onclick="admSubDays('${u.uid}',30)">-30 Gün</button><button class="btn" style="padding:7px 4px;font-size:12px" onclick="admSetDays('${u.uid}')">Gün Yaz</button><button class="btn dan" style="padding:7px 4px;font-size:12px" onclick="admToggle('${u.uid}')">${u.active?'Durdur':'Aç'}</button></div></div>`}).join('')||'<div class="empty">Henüz abone yok.</div>'}
 async function admAddDays(uid,days){let u=adminUsers.find(x=>x.uid===uid);if(!u)return;let base=Math.max(Date.now(),u.expiresAt||0),ne=base+days*86400000;await fbDb('PATCH',`directory/${uid}`,{expiresAt:ne,active:true});u.expiresAt=ne;u.active=true;renderAdmin();toast(`+${days} gün eklendi`)}
+async function admSubDays(uid,days){let u=adminUsers.find(x=>x.uid===uid);if(!u)return;let ne=Math.max(Date.now(),(u.expiresAt||Date.now())-days*86400000);await fbDb('PATCH',`directory/${uid}`,{expiresAt:ne});u.expiresAt=ne;renderAdmin();toast(`-${days} gün düşüldü`)}
+async function admSetDays(uid){let u=adminUsers.find(x=>x.uid===uid);if(!u)return;let cur=Math.max(0,Math.ceil(((u.expiresAt||0)-Date.now())/86400000));let inp=prompt(`"${u.company||u.email}" için yeni kalan gün sayısını yazın (örn. 14, 365, 730 veya 0):`,String(cur));if(inp===null)return;let d=Number(inp.trim());if(!Number.isFinite(d)||d<0)return alert('0 veya daha büyük bir sayı girin.');let ne=Date.now()+Math.round(d)*86400000;await fbDb('PATCH',`directory/${uid}`,{expiresAt:ne});u.expiresAt=ne;renderAdmin();toast(`Kalan süre ${Math.round(d)} gün olarak ayarlandı`)}
 async function admToggle(uid){let u=adminUsers.find(x=>x.uid===uid);if(!u)return;let na=!u.active;await fbDb('PATCH',`directory/${uid}`,{active:na});u.active=na;renderAdmin();toast(na?'Hesap açıldı':'Hesap durduruldu')}
 function openCalc(){openModal('calcModal');renderCalc()}
 function fmtCalc(n){return new Intl.NumberFormat('tr-TR',{maximumFractionDigits:6}).format(n)}
@@ -571,6 +582,7 @@ function calcPct(){if(!calcExp)return;let m=calcExp.match(/^(.*?)([+\-*/])(\d+\.
 function calcEq(){let r=evalMath(calcExp);if(!Number.isFinite(r)){calcDisp.textContent='Hata';calcExp='';calcDone=true;return}calcExpr.textContent=calcExp+' =';calcExp=String(r);calcDone=true;calcDisp.textContent=fmtCalc(r)}
 function copyCalc(){let r=evalMath(calcExp);if(Number.isFinite(r)){navigator.clipboard?.writeText(fmtCalc(r));toast('Kopyalandı')}}
 function useCalc(){let r=evalMath(calcExp);if(!Number.isFinite(r)||r<=0)return;let v=formatAmt(Math.round(r*100)/100);if(!editMoveModal.classList.contains('hide')){mAmt.value=v;closeModal('calcModal')}else if(!expModal.classList.contains('hide')){eAmt.value=v;closeModal('calcModal')}else{closeModal('calcModal');openMoveModal(null,'debt');mAmt.value=v}}
+window.handleBack=function(){if(!drawer.classList.contains('hide')){closeDrawer();return}for(let id of['calcModal','passModal','aboutModal','buyModal','themeModal','compModal','cariMenuModal','expModal','editMoveModal','custModal','detModal']){if(!document.getElementById(id).classList.contains('hide')){closeModal(id);return}}if(!appMain.classList.contains('hide')){if(curTab!=='home'){goTab('home');return}if(window.Android&&Android.finishApp)Android.finishApp();return}if(!regBox.classList.contains('hide')||!forgotBox.classList.contains('hide')){showLoginBox();return}if(window.Android&&Android.finishApp)Android.finishApp()};
 document.addEventListener('click',()=>lastAct=Date.now());
 setInterval(()=>{let idle=Number(db.settings?.idle||0);if(session&&!isDemo&&idle>0&&(Date.now()-lastAct)>idle*60000){logout();toast('Güvenlik nedeniyle oturum kapatıldı')}},30000);
 applyTheme();let rem=sg('ovira_rem');if(rem)loginEmail.value=rem;
