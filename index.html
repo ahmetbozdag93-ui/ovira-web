@@ -9,7 +9,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 -apple-system
 .lcard{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;margin:-34px auto 14px;max-width:440px;width:calc(100% - 32px);box-shadow:0 12px 30px rgba(0,0,0,.09)}
 .ibox{display:flex;align-items:center;border:1px solid var(--line);border-radius:12px;padding:0 12px;background:var(--card);margin:6px 0 12px;gap:9px}
 .ibox input{border:0;background:transparent;padding:12px 0;margin:0;width:100%;font:inherit;color:var(--ink);outline:none}
-.btn{border:1px solid var(--line);border-radius:12px;padding:10px 13px;background:var(--card);color:var(--ink);font-weight:650;font-size:14px;display:inline-flex;align-items:center;justify-content:center;gap:6px;cursor:pointer}
+.btn{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--card);color:var(--ink);font-weight:650;font-size:13px;display:inline-flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap;cursor:pointer}
 .btn.pri{background:var(--pri);color:#fff;border-color:var(--pri)}.btn.org{background:#f57c00;color:#fff;border-color:#f57c00}.btn.dan{background:#fdecea;color:var(--red);border-color:#f8c9c4}.btn.full{width:100%}.btn:disabled{opacity:.6}
 .icbtn{width:38px;height:38px;border-radius:11px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.16);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:16px}
 .topbar{position:sticky;top:0;z-index:40;background:var(--pri);color:#fff;padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;box-shadow:0 2px 10px rgba(0,0,0,.12)}
@@ -19,18 +19,18 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 -apple-system
 .row{display:flex;justify-content:space-between;align-items:center;gap:8px}.muted{color:var(--muted);font-size:12px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.mval{font-size:23px;font-weight:800;margin-top:4px}
 .g{color:var(--green)}.r{color:var(--red)}.a{color:var(--amber)}
 .citem{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--green);border-radius:14px;padding:13px;margin-bottom:10px}
-.citem.debt{border-left-color:var(--amber)}.citem.sup{border-left-color:var(--pri)}.citem.pas{border-left-color:var(--muted);opacity:.72}.citem.sel{border-color:var(--pri);background:var(--psoft)}
+.citem.debt{border-left-color:var(--amber)}.citem.sup{border-left-color:var(--pri)}.citem.exp{border-left-color:var(--red)}.citem.pas{border-left-color:var(--muted);opacity:.72}.citem.sel{border-color:var(--pri);background:var(--psoft)}
 .chk{width:20px;height:20px;border-radius:6px;border:2px solid var(--line);display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;font-size:12px;font-weight:800;background:var(--card)}.chk.on{background:var(--pri);border-color:var(--pri);color:#fff}
 .selbar{background:var(--psoft);border:1px solid var(--pri);border-radius:13px;padding:10px 12px;margin-bottom:10px}
 .badge{display:inline-block;font-size:11px;font-weight:700;padding:3px 8px;border-radius:8px;background:var(--psoft);color:var(--pri)}
 .alertbar{background:#f59e0b;color:#111;border-radius:12px;padding:10px 13px;font-weight:650;font-size:13px;margin-bottom:11px;display:flex;justify-content:space-between;align-items:center;cursor:pointer}
-.bbar{position:fixed;bottom:0;left:0;right:0;z-index:45;background:var(--pri);color:#fff;display:flex;justify-content:space-around;padding:7px 6px 10px;border-radius:18px 18px 0 0;box-shadow:0 -3px 14px rgba(0,0,0,.14)}
-.bbar button{border:0;background:none;color:rgba(255,255,255,.85);display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;font-weight:650;padding:4px 10px}.bbar button.on{color:#fff}
+.bbar{position:fixed;bottom:0;left:0;right:0;z-index:45;background:var(--pri);color:#fff;display:flex;justify-content:space-around;padding:7px 2px 9px;border-radius:18px 18px 0 0;box-shadow:0 -3px 14px rgba(0,0,0,.14)}
+.bbar button{flex:1;border:0;background:none;color:rgba(255,255,255,.78);display:flex;flex-direction:column;align-items:center;gap:2px;font-size:10px;font-weight:650;padding:3px 2px;min-width:0}.bbar button.on{color:#fff}
 .drawerbg{position:fixed;inset:0;background:rgba(0,0,0,.48);z-index:80}
 .drawer{position:fixed;top:0;bottom:0;left:0;width:280px;max-width:82vw;background:linear-gradient(180deg,var(--pri),var(--pri2));color:#fff;z-index:85;padding:18px 14px;overflow:auto;display:flex;flex-direction:column}
 .ditem{border:0;background:transparent;color:#fff;text-align:left;padding:12px 13px;border-radius:12px;font-size:15px;font-weight:600;display:flex;align-items:center;justify-content:space-between;width:100%;margin-bottom:3px}.ditem:active{background:rgba(255,255,255,.2)}
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:14px;z-index:100}
-#custModal,#editMoveModal{z-index:110}#calcModal{z-index:120}
+#custModal,#editMoveModal,#expModal{z-index:110}#calcModal{z-index:120}
 .mbox{background:var(--card);color:var(--ink);border-radius:18px;padding:17px;width:100%;max-width:440px;max-height:90vh;overflow:auto;box-shadow:0 16px 38px rgba(0,0,0,.28)}
 input,select{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:11px;margin:4px 0 11px;font:inherit;background:var(--card);color:var(--ink)}
 label{font-size:12px;color:var(--muted);font-weight:650;display:block}
@@ -120,8 +120,8 @@ label{font-size:12px;color:var(--muted);font-weight:650;display:block}
 
     <section id="tab-cariler" class="pane hide">
       <div class="row" style="margin-bottom:10px">
-        <div><h2 style="margin:0">Cari Hesaplar</h2><div class="muted" id="cSub">0 kayıt</div></div>
-        <div style="display:flex;gap:5px"><button class="btn" id="selModeBtn" title="Kişi Seç" onclick="toggleSelMode()">☑️</button><button class="btn" title="Topla" onclick="openSumModal()">🧮</button><button class="btn" title="Paylaş" onclick="shareCaris()">📤</button><button class="btn pri" onclick="openCustModal(null)">+ Cari</button></div>
+        <div style="min-width:0"><h2 style="margin:0;font-size:19px">Cariler</h2><div class="muted" id="cSub">0 kayıt</div></div>
+        <div style="display:flex;gap:5px;flex-shrink:0"><button class="btn" style="padding:9px 10px" id="selModeBtn" title="Kişi Seç" onclick="toggleSelMode()">☑️</button><button class="btn" style="padding:9px 10px" title="Topla" onclick="openSumModal()">🧮</button><button class="btn" style="padding:9px 10px" title="Paylaş" onclick="shareCaris()">📤</button><button class="btn pri" style="padding:9px 11px" onclick="openCustModal(null)">+ Cari</button></div>
       </div>
       <div class="ibox" style="margin-bottom:8px"><span>🔍</span><input id="cSearch" placeholder="Unvan, kod veya telefon ara..." oninput="renderCaris()"></div>
       <div class="seg" id="cCatSeg"></div>
@@ -195,6 +195,7 @@ label{font-size:12px;color:var(--muted);font-weight:650;display:block}
   <nav class="bnav bbar">
     <button class="on" data-tab="home" onclick="goTab('home')">🏠<span>Özet</span></button>
     <button data-tab="cariler" onclick="goTab('cariler')">👥<span>Cariler</span></button>
+    <button data-tab="expenses" onclick="goTab('expenses')">🧾<span>Gider</span></button>
     <button data-tab="reminders" onclick="goTab('reminders')">⏰<span>Vade</span></button>
     <button data-tab="reports" onclick="goTab('reports')">📊<span>Rapor</span></button>
     <button onclick="openCalc()">🧮<span>Hesap</span></button>
@@ -206,9 +207,9 @@ label{font-size:12px;color:var(--muted);font-weight:650;display:block}
   <div style="padding-bottom:14px;border-bottom:1px solid rgba(255,255,255,.22);margin-bottom:12px"><b style="font-size:26px;letter-spacing:2px">OVİRA</b><div id="dCompInfo" style="font-size:12px;opacity:.9;margin-top:4px">-</div></div>
   <button class="ditem" onclick="goTab('home');closeDrawer()"><span>🏠 Genel Özet</span><span>›</span></button>
   <button class="ditem" onclick="goTab('cariler');closeDrawer()"><span>👥 Cari Hesaplar</span><span>›</span></button>
+  <button class="ditem" onclick="goTab('expenses');closeDrawer()"><span>🧾 Giderler</span><span>›</span></button>
   <button class="ditem" onclick="goTab('reminders');closeDrawer()"><span>⏰ Hatırlatmalar</span><span id="dRemBadge" class="badge" style="background:#f59e0b;color:#111">0</span></button>
   <button class="ditem" onclick="goTab('reports');closeDrawer()"><span>📊 Raporlar</span><span>›</span></button>
-  <button class="ditem" onclick="goTab('expenses');closeDrawer()"><span>🧾 Giderler</span><span>›</span></button>
   <hr style="width:100%;border:0;border-top:1px solid rgba(255,255,255,.2);margin:8px 0">
   <button class="ditem" onclick="goTab('companies');closeDrawer()"><span>🏢 Firma Hesapları</span><span>›</span></button>
   <button class="ditem" onclick="goTab('settings');closeDrawer()"><span>⚙️ Genel Ayarlar</span><span>›</span></button>
@@ -240,7 +241,7 @@ label{font-size:12px;color:var(--muted);font-weight:650;display:block}
 
 <div id="custModal" class="modal hide" onclick="if(event.target===this)closeModal('custModal')"><div class="mbox">
   <div class="row" style="margin-bottom:10px"><h3 id="custMTitle" style="margin:0">Cari Kart</h3><button class="btn" onclick="closeModal('custModal')">✕</button></div>
-  <div class="grid2"><div><label>Durum</label><select id="cStat"><option value="active">Aktif Hesap</option><option value="passive">Pasif Hesap</option></select></div><div><label>Kategori</label><select id="cCat"><option>Müşteri</option><option>Tedarikçi</option><option>Personel</option><option>Diğer</option></select></div></div>
+  <div class="grid2"><div><label>Durum</label><select id="cStat"><option value="active">Aktif Hesap</option><option value="passive">Pasif Hesap</option></select></div><div><label>Kategori</label><select id="cCat"><option>Müşteri</option><option>Tedarikçi</option><option>Personel</option><option>Gider</option><option>Diğer</option></select></div></div>
   <div class="grid2"><div><label>Kod</label><input id="cCode"></div><div><label>Özel Kod</label><input id="cSpec"></div></div>
   <label>Unvan / Ad Soyad *</label><input id="cName" placeholder="Unvan">
   <div class="grid2"><div><label>Yetkili</label><input id="cAuth"></div><div><label>Gsm</label><input id="cGsm" type="tel"></div></div>
@@ -262,7 +263,10 @@ label{font-size:12px;color:var(--muted);font-weight:650;display:block}
     <button class="btn pri" onclick="openMoveModal(detCid,'debt')">↗ Borç Yaz</button><button class="btn" onclick="openMoveModal(detCid,'paid')">↙ Tahsilat</button>
     <button class="btn" onclick="closeModal('detModal');openCustModal(detCid)">✏️ Düzenle</button><button class="btn dan" onclick="deleteCustomer(detCid)">🗑️ Sil</button>
   </div>
-  <button class="btn full" style="margin-bottom:10px" onclick="shareCari()">📤 Hesap Özeti Paylaş</button>
+  <div class="grid2" style="margin-bottom:10px">
+    <button class="btn" onclick="openExpForCari(detCid)">🧾 Gider Ekle</button>
+    <button class="btn" onclick="shareCari()">📤 Özet Paylaş</button>
+  </div>
   <div id="dMoves"></div>
 </div></div>
 
@@ -372,7 +376,7 @@ const isLicensed=()=>session?.uid===ADMIN_UID||Boolean(meta?.paid)||daysLeft()>1
 function filteredCaris(){let q=(cSearch.value||'').toLocaleLowerCase('tr'),showPas=(db.settings?.passive||'show')==='show',sort=db.settings?.sort||'recent';let list=compCaris().filter(c=>{let cat=c.cat||'Müşteri';return(showPas||c.stat!=='passive')&&(curCariCat==='Tümü'||cat===curCariCat)&&`${c.name} ${c.code||''} ${c.spec||''} ${c.gsm||''}`.toLocaleLowerCase('tr').includes(q)});if(sort==='high')list.sort((a,b)=>cariBal(b.id)-cariBal(a.id));else if(sort==='name')list.sort((a,b)=>a.name.localeCompare(b.name,'tr'));return list}
 function render(){let co=comp(),dl=daysLeft(),dlTxt=session?.uid===ADMIN_UID?'Yönetici':`${dl} gün kaldı`;topTitle.textContent=co.name;topSub.textContent=`Dönem: ${co.period} · ${dlTxt}`;dCompInfo.textContent=`${co.name} (${co.period}) · ${dlTxt}`;hLicBadge.textContent=dlTxt;
 G('bkLockNote').textContent=isLicensed()?'Lisanslı hesap: JSON yedekleme aktif.':'Not: JSON yedekleme/geri yükleme yalnızca lisanslı (ücretli) hesaplarda aktiftir.';
-let ms=compMoves(),es=compExps(),cs=compCaris(),ym=new Date().toISOString().slice(0,7),totAl=0,totBo=0;cs.forEach(c=>{let b=cariBal(c.id);if(c.cat==='Tedarikçi'){if(b<0)totBo+=Math.abs(b);else totAl+=b}else{if(b>0)totAl+=b;else if(b<0)totBo+=Math.abs(b)}});
+let ms=compMoves(),es=compExps(),cs=compCaris(),ym=new Date().toISOString().slice(0,7),totAl=0,totBo=0;cs.forEach(c=>{let b=cariBal(c.id);if(c.cat==='Tedarikçi'||c.cat==='Gider'){if(b<0)totBo+=Math.abs(b);else totAl+=b}else{if(b>0)totAl+=b;else if(b<0)totBo+=Math.abs(b)}});
 hDebt.textContent=money(totAl);hPay.textContent=money(totBo);hPaid.textContent=money(ms.filter(x=>x.kind==='paid'&&(x.date||'').startsWith(ym)).reduce((s,x)=>s+x.amt,0));hExp.textContent=money(es.filter(x=>(x.date||'').startsWith(ym)).reduce((s,x)=>s+x.amt,0));
 let pend=ms.filter(x=>x.due&&!x.done);dRemBadge.textContent=pend.length;remAlert.classList.toggle('hide',pend.length===0);remAlertTxt.textContent=`${pend.length} - Bekleyen hatırlatmanız var`;
 homeRecent.innerHTML=ms.slice(0,5).map(x=>{let c=cs.find(k=>k.id===x.cid);return`<div class="row" style="padding:8px 0;border-bottom:1px solid var(--line)"><div><b>${esc(c?c.name:'Cari')}</b><div class="muted">${fmtDate(x.date)} · ${esc(x.pay)}</div></div><b class="${x.kind==='debt'?'a':'g'}">${x.kind==='debt'?'':'+'}${money(x.amt)}</b></div>`}).join('')||'<div class="empty">Henüz hareket yok.</div>';
@@ -380,11 +384,11 @@ renderCaris();renderReminders();renderReports();renderExpenses();renderCompanies
 function toggleSelMode(force){selMode=typeof force==='boolean'?force:!selMode;if(!selMode)selIds.clear();renderCaris()}
 function selAllCaris(all){if(all)filteredCaris().forEach(c=>selIds.add(c.id));else selIds.clear();renderCaris()}
 function onCariClick(id){if(selMode){if(selIds.has(id))selIds.delete(id);else selIds.add(id);renderCaris()}else openDet(id)}
-function renderCaris(){cCatSeg.innerHTML=['Tümü','Müşteri','Tedarikçi','Personel','Diğer'].map(c=>`<button class="${curCariCat===c?'on':''}" onclick="curCariCat='${c}';renderCaris()">${c}</button>`).join('');
-let list=filteredCaris();cSub.textContent=`${list.length} cari gösteriliyor`;
+function renderCaris(){cCatSeg.innerHTML=['Tümü','Müşteri','Tedarikçi','Personel','Gider','Diğer'].map(c=>`<button class="${curCariCat===c?'on':''}" onclick="curCariCat='${c}';renderCaris()">${c}</button>`).join('');
+let list=filteredCaris();cSub.textContent=`${list.length} cari`;
 G('selModeBtn').classList.toggle('pri',selMode);G('selBar').classList.toggle('hide',!selMode);
 if(selMode){let selList=compCaris().filter(c=>selIds.has(c.id)),net=selList.reduce((s,c)=>s+cariBal(c.id),0);G('selInfo').innerHTML=`<b>${selList.length} seçili</b> · Net: <b>${money(net)}</b>`}
-cariList.innerHTML=list.map(c=>{let b=cariBal(c.id),cat=c.cat||'Müşteri',isS=selMode&&selIds.has(c.id),cls=(c.stat==='passive'?'pas':cat==='Tedarikçi'?'sup':b>0?'debt':'')+(isS?' sel':'');return`<div class="citem ${cls}" onclick="onCariClick('${c.id}')"><div class="row"><div style="display:flex;align-items:center;gap:9px;min-width:0">${selMode?`<span class="chk ${isS?'on':''}">${isS?'✓':''}</span>`:''}<b style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(c.name)}</b></div><b class="${b>0?'a':'g'}" style="flex-shrink:0">${money(Math.abs(b))}</b></div><div class="row muted" style="margin-top:4px"><span>${esc(cat)} · #${esc(c.code||'')}</span><span>${b>0?'Alacak':b<0?'Borç / Avans':'Kapalı'}</span></div></div>`}).join('')||'<div class="empty">Cari bulunamadı.</div>'}
+cariList.innerHTML=list.map(c=>{let b=cariBal(c.id),cat=c.cat||'Müşteri',isS=selMode&&selIds.has(c.id),cls=(c.stat==='passive'?'pas':cat==='Tedarikçi'?'sup':cat==='Gider'?'exp':b>0?'debt':'')+(isS?' sel':'');return`<div class="citem ${cls}" onclick="onCariClick('${c.id}')"><div class="row"><div style="display:flex;align-items:center;gap:9px;min-width:0">${selMode?`<span class="chk ${isS?'on':''}">${isS?'✓':''}</span>`:''}<b style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(c.name)}</b></div><b class="${b>0?'a':'g'}" style="flex-shrink:0">${money(Math.abs(b))}</b></div><div class="row muted" style="margin-top:4px"><span>${esc(cat)} · #${esc(c.code||'')}</span><span>${b>0?'Alacak':b<0?'Borç / Avans':'Kapalı'}</span></div></div>`}).join('')||'<div class="empty">Cari bulunamadı.</div>'}
 function openSumModal(mode){openModal('sumModal');calcSumMode(mode||(selMode&&selIds.size>0?'sel':'all'))}
 function calcSumMode(mode){let list,title;if(mode==='sel'){list=compCaris().filter(c=>selIds.has(c.id));title=`Seçilen Kişiler (${list.length} cari)`}else{list=filteredCaris();if(mode==='debt'){list=list.filter(c=>cariBal(c.id)>0);title=`Alacaklılar · ${curCariCat} (${list.length})`}else if(mode==='neg'){list=list.filter(c=>cariBal(c.id)<0);title=`Borç / Avans · ${curCariCat} (${list.length})`}else title=`Tüm Liste · ${curCariCat} (${list.length})`}
 let al=0,bo=0;list.forEach(c=>{let b=cariBal(c.id);if(b>0)al+=b;else if(b<0)bo+=Math.abs(b)});let net=al-bo;
@@ -396,6 +400,7 @@ function saveCustomer(){let name=G('cName').value.trim();if(!name)return alert('
 async function verifyDelPass(){if((db.settings?.delPass||'no')!=='yes'||isDemo)return true;let pw=prompt('Silmek için şifrenizi girin:');if(!pw)return false;try{await fbAuth('accounts:signInWithPassword',{email:session.email,password:pw,returnSecureToken:true});return true}catch{alert('Şifre hatalı!');return false}}
 async function deleteCustomer(id){if(!confirm('Cari ve tüm hareketleri silinsin mi?')||!(await verifyDelPass()))return;db.customers=db.customers.filter(x=>x.id!==id);db.moves=db.moves.filter(x=>x.cid!==id);selIds.delete(id);closeModal('detModal');save();render();toast('Cari silindi')}
 function openDet(id){let c=db.customers.find(x=>x.id===id);if(!c)return;detCid=id;dTitle.textContent=c.name;dSub.textContent=`${c.cat||'Müşteri'} · ${c.gsm||c.tel||'Telefon yok'}${c.risk?' · Risk: '+money(c.risk):''}`;let b=cariBal(id);dBal.textContent=money(Math.abs(b))+(b>0?' Alacak':b<0?' Avans':' Kapalı');dBal.className='mval '+(b>0?'a':'g');dMoves.innerHTML=compMoves().filter(x=>x.cid===id).sort((a,b)=>(b.date||'').localeCompare(a.date||'')).map(x=>`<div class="card" style="padding:10px;margin-bottom:8px"><div class="row"><div><b>${x.kind==='debt'?'Borçlandırma':'Tahsilat'}</b><div class="muted">${fmtDate(x.date)} · ${esc(x.pay)}${x.due?' · Vade: '+fmtDate(x.due):''}</div><div class="muted">${esc(x.desc||'')}</div></div><b class="${x.kind==='debt'?'a':'g'}">${money(x.amt)}</b></div><div class="row" style="margin-top:6px"><button class="btn" style="padding:6px 10px" onclick="openMoveModal('${id}','${x.kind}','${x.id}')">✏️ Düzenle</button><button class="btn dan" style="padding:6px 10px" onclick="deleteMove('${x.id}')">🗑️ Sil</button></div></div>`).join('')||'<div class="empty">Henüz hareket yok.</div>';openModal('detModal')}
+function openExpForCari(id){let c=db.customers.find(x=>x.id===id);closeModal('detModal');openExpModal(null);if(c){if(c.cat==='Personel')eCat.value='Personel';else if(c.cat==='Tedarikçi')eCat.value='Malzeme / Hammadde';eDesc.value=c.name}}
 function openMoveModal(cid,kind,mid){let cs=compCaris();if(!cs.length){alert('Önce cari ekleyin.');openCustModal(null);return}editMid=mid||null;mCust.innerHTML=cs.map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join('');let m=editMid?db.moves.find(x=>x.id===editMid):null;mTitle.textContent=m?'İşlemi Düzenle':'Yeni İşlem';mCust.value=m?m.cid:(cid||cs[0].id);mKind.value=m?m.kind:(kind||'debt');mPay.value=m?.pay||'Nakit';mAmt.value=m?formatAmt(m.amt):'';mDate.value=m?.date||new Date().toISOString().slice(0,10);mDue.value=m?.due||'';mDesc.value=m?.desc||'';closeModal('detModal');openModal('editMoveModal')}
 function saveMove(){let amt=parseAmt(mAmt.value);if(!mCust.value||!Number.isFinite(amt)||amt<=0)return alert('Geçerli tutar girin.');let obj={id:editMid||crypto.randomUUID(),compId:comp().id,cid:mCust.value,kind:mKind.value,pay:mPay.value,amt,date:mDate.value||new Date().toISOString().slice(0,10),due:mDue.value||'',desc:mDesc.value,done:false};if(editMid){let i=db.moves.findIndex(x=>x.id===editMid);if(i>=0){obj.done=db.moves[i].done;db.moves[i]=obj}}else db.moves.unshift(obj);let c=compCaris().find(x=>x.id===obj.cid);if(c&&c.risk>0&&cariBal(c.id)>c.risk)alert('Uyarı: Cari risk limiti aşıldı!');closeModal('editMoveModal');save();render();toast('İşlem kaydedildi')}
 async function deleteMove(id){if(!confirm('İşlem silinsin mi?')||!(await verifyDelPass()))return;db.moves=db.moves.filter(x=>x.id!==id);save();if(detCid&&!detModal.classList.contains('hide'))openDet(detCid);render();toast('İşlem silindi')}
